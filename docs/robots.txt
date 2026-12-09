@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nanotunemusic.github.io/nanotune/docs/sitemap.xml
+Sitemap: https://nanotunemusic.github.io/nanotune/sitemap.xml
