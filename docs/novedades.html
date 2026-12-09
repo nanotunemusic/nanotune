@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novedades y cambios de Nanotune</title>
+  <meta name="description" content="Historial de cambios de Nanotune: mejoras de diseño, arreglos de búsqueda, reproducción y listas de YouTube Music, y problemas conocidos de la versión de prueba.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://nanotunemusic.github.io/nanotune/novedades.html">
+  <meta property="og:title" content="Novedades y cambios de Nanotune">
+  <meta property="og:description" content="Historial de cambios de Nanotune: mejoras de diseño, arreglos de búsqueda, reproducción y listas de YouTube Music, y problemas conocidos de la versión de prueba.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230a0a0a'/%3E%3Cpath d='M37 34v40M37 34l34 40M71 46v28' stroke='%23ff5200' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='71' cy='29' r='5.5' fill='%23ffb300'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Nanotune, inicio"><svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="74"><stop offset="0" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5200"/></linearGradient></defs><g fill="none" stroke="url(#g1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M37 34v40"/><path d="M37 34l34 40"/><path d="M71 46v28"/></g><circle cx="71" cy="29" r="5.5" fill="#ffb300"/></svg> Nanotune</a>
+      <a class="btn btn-primary" href="index.html#descarga">Descargar</a>
+    </div>
+    <nav class="subnav" aria-label="Principal">
+      <div class="wrap">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#descarga">Descargar</a></li>
+          <li><a href="guia-instalacion.html">Guía de instalación</a></li>
+          <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+          <li><a href="novedades.html">Novedades</a></li>
+          <li><a href="acerca-de.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap prose">
+    <p class="crumbs"><a href="index.html">Inicio</a> › Novedades y cambios</p>
+    <h1>Novedades y cambios</h1>
+    <p class="meta">Actualizado el 9 de diciembre de 2026</p>
+    <p>Aquí se anotan los cambios de cada versión de Nanotune, incluidos los problemas que todavía conocemos. Nanotune es una versión de prueba y se mejora de forma continua.</p>
+
+    <h2>Versión 0.5.10 (prueba) — 29 de noviembre de 2026</h2>
+    <p>Es la versión disponible para descargar ahora mismo.</p>
+    <h3>Reproducción</h3>
+    <ul class="changes">
+      <li>La música ya no se corta a los 30 segundos. La obtención del audio usa ahora la biblioteca NewPipe Extractor, que genera el token de verificación que YouTube exige.</li>
+      <li>Se corrigió un fallo en la caché de direcciones de audio que usaba direcciones caducadas o las pedía sin límite.</li>
+    </ul>
+    <h3>Búsqueda y listas</h3>
+    <ul class="changes">
+      <li>La búsqueda general vuelve a mostrar resultados. YouTube Music cambió el formato de sus respuestas y la app dejó de entenderlas.</li>
+      <li>Los artistas vuelven a aparecer en los resultados de búsqueda.</li>
+      <li>Las listas guardadas de tu cuenta de YouTube Music se abren aunque tengan elementos no disponibles o eliminados, y también las listas especiales, como «Música que me gusta».</li>
+      <li>El botón del corazón guarda ahora la canción aunque todavía no estuviera en la base de datos, de modo que los «Me gusta» ya no se pierden.</li>
+    </ul>
+    <h3>Diseño</h3>
+    <ul class="changes">
+      <li>Nuevo aspecto: fondo negro puro con acento naranja intenso y texto naranja.</li>
+      <li>Tipografía Orbitron y un icono nuevo, abstracto, con una «N» formada por tres trazos.</li>
+      <li>Los iconos de la barra de estado de Android (hora, wifi, batería) vuelven a verse sobre el fondo negro.</li>
+      <li>La flecha para volver atrás es visible en la ficha del artista y se añadió al reproductor a pantalla completa.</li>
+    </ul>
+
+    <h2>Problemas conocidos</h2>
+    <ul class="changes">
+      <li>La reproducción depende de servicios de YouTube que cambian sin previo aviso. Una canción puede fallar hasta que se publique una actualización.</li>
+      <li>Algunas canciones con restricciones de región o de edad pueden no sonar.</li>
+      <li>Las listas muy grandes, como «Música que me gusta», pueden tardar en cargarse.</li>
+      <li>Las canciones que marcaste con «Me gusta» antes de la corrección del corazón no quedaron guardadas y hay que volver a marcarlas.</li>
+      <li>Es una compilación de prueba, firmada con una clave de depuración. Su identificador interno es <code>com.nanotune.app.debug</code>.</li>
+      <li>Algunas funciones heredadas de InnerTune, como las descargas o la letra de las canciones, no se han revisado todavía en esta versión.</li>
+    </ul>
+
+    <h2>Qué viene después</h2>
+    <p>La prioridad es estabilizar la reproducción y preparar una compilación de producción con su propia clave de firma. Solicitar la publicación en F-Droid es una idea en estudio, sin fecha. Esto es una intención, no una promesa.</p>
+
+    <aside class="ad" data-ad="bottom" aria-label="Publicidad">
+      <div class="ad-inner">
+        <span class="ad-label">Publicidad</span>
+        <ins class="adsbygoogle" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </div>
+    </aside>
+    <div class="related">
+      <h2>Te puede interesar</h2>
+      <ul>
+          <li><a href="guia-instalacion.html">Cómo instalar o actualizar Nanotune</a></li>
+          <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+          <li><a href="acerca-de.html">Acerca de Nanotune</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <h2>Guías</h2>
+          <ul>
+            <li><a href="guia-instalacion.html">Cómo instalar Nanotune</a></li>
+            <li><a href="como-verificar-apk.html">Verificar el APK (SHA-256)</a></li>
+            <li><a href="que-es-fdroid.html">Qué es F-Droid</a></li>
+            <li><a href="que-es-la-licencia-gpl.html">Licencia GPL-3.0</a></li>
+            <li><a href="permisos-de-nanotune.html">Permisos de la app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <ul>
+            <li><a href="acerca-de.html">Acerca de Nanotune</a></li>
+            <li><a href="novedades.html">Novedades</a></li>
+            <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+            <li><a href="contacto.html">Contacto y soporte</a></li>
+            <li><a href="https://github.com/nanotunemusic/nanotune/">Código en GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal y apoyo</h2>
+          <ul>
+            <li><a href="privacidad.html">Privacidad y cookies</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="https://buymeacoffee.com/nanotune">Donaciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">Nanotune es un proyecto independiente y no está afiliado, patrocinado ni respaldado por YouTube, YouTube Music ni Google. Esos nombres pertenecen a sus propietarios. El contenido musical es de sus respectivos titulares. Nanotune se basa en software libre de otros proyectos, entre ellos InnerTune y NewPipe Extractor, ambos bajo licencia GPL-3.0.</p>
+      <p class="legal">© <span id="year">2026</span> Nanotune.</p>
+    </div>
+  </footer>
+</body>
+</html>

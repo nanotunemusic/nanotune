@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permisos de Nanotune: qué pide y por qué – Nanotune</title>
+  <meta name="description" content="Lista de los permisos de Android que solicita Nanotune, para qué sirve cada uno y qué permisos sensibles, como ubicación o contactos, no pide.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://nanotunemusic.github.io/nanotune/permisos-de-nanotune.html">
+  <meta property="og:title" content="Permisos de Nanotune: qué pide y por qué – Nanotune">
+  <meta property="og:description" content="Lista de los permisos de Android que solicita Nanotune, para qué sirve cada uno y qué permisos sensibles, como ubicación o contactos, no pide.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230a0a0a'/%3E%3Cpath d='M37 34v40M37 34l34 40M71 46v28' stroke='%23ff5200' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='71' cy='29' r='5.5' fill='%23ffb300'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Nanotune, inicio"><svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="74"><stop offset="0" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5200"/></linearGradient></defs><g fill="none" stroke="url(#g1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M37 34v40"/><path d="M37 34l34 40"/><path d="M71 46v28"/></g><circle cx="71" cy="29" r="5.5" fill="#ffb300"/></svg> Nanotune</a>
+      <a class="btn btn-primary" href="index.html#descarga">Descargar</a>
+    </div>
+    <nav class="subnav" aria-label="Principal">
+      <div class="wrap">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#descarga">Descargar</a></li>
+          <li><a href="guia-instalacion.html">Guía de instalación</a></li>
+          <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+          <li><a href="novedades.html">Novedades</a></li>
+          <li><a href="acerca-de.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap prose">
+    <p class="crumbs"><a href="index.html">Inicio</a> › Qué permisos pide Nanotune y por qué</p>
+    <h1>Qué permisos pide Nanotune y por qué</h1>
+    <p class="meta">Actualizado el 9 de diciembre de 2026</p>
+    <p>Antes de instalar una app, es buena costumbre mirar qué permisos solicita. Esta es la lista real de la versión actual de Nanotune, tomada de su manifiesto de Android, con una explicación de para qué sirve cada uno.</p>
+
+    <h2>Permisos que sí pide</h2>
+    <dl class="specs">
+      <dt><code>INTERNET</code></dt><dd>Imprescindible: sin acceso a internet no se puede buscar ni reproducir música.</dd>
+      <dt><code>ACCESS_NETWORK_STATE</code></dt><dd>Permite saber si hay conexión y de qué tipo (Wi-Fi o datos móviles), por ejemplo para avisarte si no hay red.</dd>
+      <dt><code>POST_NOTIFICATIONS</code></dt><dd>En Android 13 o superior, necesario para mostrar la notificación con los controles de reproducción.</dd>
+      <dt><code>FOREGROUND_SERVICE</code> y <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></dt><dd>Permiten que la música siga sonando con la pantalla apagada o con la app en segundo plano.</dd>
+      <dt><code>FOREGROUND_SERVICE_DATA_SYNC</code></dt><dd>Para tareas de transferencia de datos que deben continuar en primer plano, como las descargas.</dd>
+      <dt><code>WAKE_LOCK</code></dt><dd>Evita que el teléfono se «duerma» mientras reproduce música o completa una tarea en curso.</dd>
+      <dt><code>RECEIVE_BOOT_COMPLETED</code></dt><dd>Permite a la app recibir el aviso de que el móvil se ha encendido, para poder reanudar tareas internas pendientes.</dd>
+    </dl>
+
+    <h2>Permisos sensibles que no pide</h2>
+    <p>Nanotune no solicita acceso a tus contactos, tu ubicación, la cámara, el micrófono, los mensajes SMS, tu calendario ni a todo el almacenamiento del dispositivo. La compilación que distribuimos (la variante «foss») no incluye Firebase, Crashlytics ni otros servicios de analítica o publicidad de Google.</p>
+
+    <h2>Sobre iniciar sesión</h2>
+    <p>Iniciar sesión es opcional y sirve para ver tus listas de YouTube Music. El inicio de sesión se hace en una ventana web de Google dentro de la app, así que Nanotune no te pide la contraseña en un formulario propio. Si prefieres no usar tu cuenta, la app funciona igualmente para buscar y escuchar.</p>
+
+    <h2>Cómo comprobarlo tú mismo</h2>
+    <p>Los permisos se declaran en el archivo <code>AndroidManifest.xml</code> del <a href="https://github.com/nanotunemusic/nanotune/">código fuente</a>. Además, Android te permite ver y retirar permisos en <em>Ajustes → Aplicaciones → Nanotune → Permisos</em>. Esta lista corresponde a la versión de prueba 0.5.10; si cambia en futuras versiones, se indicará en las <a href="novedades.html">novedades</a>.</p>
+
+    <aside class="ad" data-ad="bottom" aria-label="Publicidad">
+      <div class="ad-inner">
+        <span class="ad-label">Publicidad</span>
+        <ins class="adsbygoogle" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </div>
+    </aside>
+    <div class="related">
+      <h2>Te puede interesar</h2>
+      <ul>
+          <li><a href="guia-instalacion.html">Cómo instalar Nanotune</a></li>
+          <li><a href="como-verificar-apk.html">Cómo verificar el APK</a></li>
+          <li><a href="privacidad.html">Privacidad y cookies</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <h2>Guías</h2>
+          <ul>
+            <li><a href="guia-instalacion.html">Cómo instalar Nanotune</a></li>
+            <li><a href="como-verificar-apk.html">Verificar el APK (SHA-256)</a></li>
+            <li><a href="que-es-fdroid.html">Qué es F-Droid</a></li>
+            <li><a href="que-es-la-licencia-gpl.html">Licencia GPL-3.0</a></li>
+            <li><a href="permisos-de-nanotune.html">Permisos de la app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <ul>
+            <li><a href="acerca-de.html">Acerca de Nanotune</a></li>
+            <li><a href="novedades.html">Novedades</a></li>
+            <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+            <li><a href="contacto.html">Contacto y soporte</a></li>
+            <li><a href="https://github.com/nanotunemusic/nanotune/">Código en GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal y apoyo</h2>
+          <ul>
+            <li><a href="privacidad.html">Privacidad y cookies</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="https://buymeacoffee.com/nanotune">Donaciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">Nanotune es un proyecto independiente y no está afiliado, patrocinado ni respaldado por YouTube, YouTube Music ni Google. Esos nombres pertenecen a sus propietarios. El contenido musical es de sus respectivos titulares. Nanotune se basa en software libre de otros proyectos, entre ellos InnerTune y NewPipe Extractor, ambos bajo licencia GPL-3.0.</p>
+      <p class="legal">© <span id="year">2026</span> Nanotune.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo verificar un APK con SHA-256 – Nanotune</title>
+  <meta name="description" content="Aprende qué es una huella SHA-256 y cómo comprobar en Windows, macOS, Linux o Android que el archivo de Nanotune que has descargado no se ha modificado.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://nanotunemusic.github.io/nanotune/como-verificar-apk.html">
+  <meta property="og:title" content="Cómo verificar un APK con SHA-256 – Nanotune">
+  <meta property="og:description" content="Aprende qué es una huella SHA-256 y cómo comprobar en Windows, macOS, Linux o Android que el archivo de Nanotune que has descargado no se ha modificado.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230a0a0a'/%3E%3Cpath d='M37 34v40M37 34l34 40M71 46v28' stroke='%23ff5200' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='71' cy='29' r='5.5' fill='%23ffb300'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Nanotune, inicio"><svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="74"><stop offset="0" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5200"/></linearGradient></defs><g fill="none" stroke="url(#g1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M37 34v40"/><path d="M37 34l34 40"/><path d="M71 46v28"/></g><circle cx="71" cy="29" r="5.5" fill="#ffb300"/></svg> Nanotune</a>
+      <a class="btn btn-primary" href="index.html#descarga">Descargar</a>
+    </div>
+    <nav class="subnav" aria-label="Principal">
+      <div class="wrap">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#descarga">Descargar</a></li>
+          <li><a href="guia-instalacion.html">Guía de instalación</a></li>
+          <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+          <li><a href="novedades.html">Novedades</a></li>
+          <li><a href="acerca-de.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap prose">
+    <p class="crumbs"><a href="index.html">Inicio</a> › Cómo comprobar que el APK no se ha modificado (SHA-256)</p>
+    <h1>Cómo comprobar que el APK no se ha modificado (SHA-256)</h1>
+    <p class="meta">Actualizado el 9 de diciembre de 2026</p>
+    <p>Antes de instalar un archivo que no viene de una tienda, conviene asegurarse de que es exactamente el que su autor publicó. Para eso sirve la huella SHA-256. Es un paso de un minuto y cualquiera puede hacerlo.</p>
+
+    <h2>Qué es una huella SHA-256</h2>
+    <p>Una huella (o <em>hash</em>) SHA-256 es una cadena de 64 caracteres que se calcula a partir del contenido de un archivo. Tiene dos propiedades útiles: el mismo archivo siempre produce la misma huella, y si cambia un solo byte, la huella resultante es completamente distinta. Por eso, si la huella de tu descarga coincide con la publicada, sabes que el archivo no se corrompió por el camino ni fue alterado.</p>
+
+    <h2>La huella de este APK</h2>
+    <p>La versión actual de <code>nanotune.apk</code> (23.8 MB) tiene esta huella SHA-256:</p>
+    <pre><code>94bde505846df0a8fc7b11b69740a152b1acc0b40fd2f522a12863cd27ea44d5</code></pre>
+    <p>También la encuentras junto al botón de <a href="index.html#descarga">descarga</a>. Si publicamos un APK nuevo, la huella cambiará y esta página se actualizará.</p>
+
+    <h2>Cómo calcularla en tu dispositivo</h2>
+    <h3>Windows</h3>
+    <p>Abre PowerShell en la carpeta donde descargaste el archivo y ejecuta:</p>
+    <pre><code>Get-FileHash .\nanotune.apk -Algorithm SHA256</code></pre>
+    <p>Otra opción, desde el Símbolo del sistema:</p>
+    <pre><code>certutil -hashfile nanotune.apk SHA256</code></pre>
+    <h3>macOS</h3>
+    <pre><code>shasum -a 256 nanotune.apk</code></pre>
+    <h3>Linux</h3>
+    <pre><code>sha256sum nanotune.apk</code></pre>
+    <h3>En el propio móvil Android</h3>
+    <p>Puedes usar una terminal como Termux y ejecutar <code>sha256sum</code> sobre el archivo, o una aplicación de código abierto que calcule hashes. Elige una que no pida permisos innecesarios.</p>
+
+    <h2>Cómo interpretar el resultado</h2>
+    <ul>
+      <li><strong>Coincide por completo:</strong> el archivo es el publicado. Puedes instalarlo.</li>
+      <li><strong>Es distinta:</strong> no lo instales. Vuelve a descargarlo; si sigue sin coincidir, avísanos en <a href="https://github.com/nanotunemusic/nanotune/issues">GitHub</a>.</li>
+    </ul>
+
+    <h2>Qué no demuestra la huella</h2>
+    <p>La comprobación tiene un límite honesto: la huella publicada está en la misma web que el archivo. Si alguien consiguiera modificar ambos a la vez, la coincidencia no te protegería. Por eso, la mejor garantía es el código abierto: puedes <a href="https://github.com/nanotunemusic/nanotune/">compilar la app tú mismo</a> a partir del código fuente y comparar el resultado, o fiarte de que otras personas lo revisan.</p>
+    <p>La huella tampoco dice nada sobre la calidad de la app ni sobre lo que hace. Para eso, consulta los <a href="permisos-de-nanotune.html">permisos que pide</a> y el código fuente.</p>
+
+    <aside class="ad" data-ad="bottom" aria-label="Publicidad">
+      <div class="ad-inner">
+        <span class="ad-label">Publicidad</span>
+        <ins class="adsbygoogle" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </div>
+    </aside>
+    <div class="related">
+      <h2>Te puede interesar</h2>
+      <ul>
+          <li><a href="guia-instalacion.html">Cómo instalar Nanotune paso a paso</a></li>
+          <li><a href="que-es-la-licencia-gpl.html">Qué significa la licencia GPL-3.0</a></li>
+          <li><a href="permisos-de-nanotune.html">Qué permisos pide Nanotune</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <h2>Guías</h2>
+          <ul>
+            <li><a href="guia-instalacion.html">Cómo instalar Nanotune</a></li>
+            <li><a href="como-verificar-apk.html">Verificar el APK (SHA-256)</a></li>
+            <li><a href="que-es-fdroid.html">Qué es F-Droid</a></li>
+            <li><a href="que-es-la-licencia-gpl.html">Licencia GPL-3.0</a></li>
+            <li><a href="permisos-de-nanotune.html">Permisos de la app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <ul>
+            <li><a href="acerca-de.html">Acerca de Nanotune</a></li>
+            <li><a href="novedades.html">Novedades</a></li>
+            <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+            <li><a href="contacto.html">Contacto y soporte</a></li>
+            <li><a href="https://github.com/nanotunemusic/nanotune/">Código en GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal y apoyo</h2>
+          <ul>
+            <li><a href="privacidad.html">Privacidad y cookies</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="https://buymeacoffee.com/nanotune">Donaciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">Nanotune es un proyecto independiente y no está afiliado, patrocinado ni respaldado por YouTube, YouTube Music ni Google. Esos nombres pertenecen a sus propietarios. El contenido musical es de sus respectivos titulares. Nanotune se basa en software libre de otros proyectos, entre ellos InnerTune y NewPipe Extractor, ambos bajo licencia GPL-3.0.</p>
+      <p class="legal">© <span id="year">2026</span> Nanotune.</p>
+    </div>
+  </footer>
+</body>
+</html>
