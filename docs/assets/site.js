@@ -26,6 +26,8 @@
   function loadAdScript() {
     if (adScriptRequested || !clientOk) return;
     adScriptRequested = true;
+    // The page already carries the AdSense snippet in its <head>; only add it when it is missing.
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
     const s = document.createElement("script");
     s.async = true;
     s.crossOrigin = "anonymous";
@@ -37,7 +39,7 @@
     const slot = CONFIG.adsense.slots[box.dataset.ad];
     const ins = box.querySelector("ins");
 
-    if (clientOk && slotOk(slot)) {
+    if (!preview && clientOk && slotOk(slot)) {
       ins.dataset.adClient = CONFIG.adsense.client;
       ins.dataset.adSlot = slot;
       loadAdScript();

@@ -46,8 +46,6 @@ header.site { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.88)
 .btn-primary:hover { background: var(--orange-hot); }
 .btn-ghost { border-color: var(--line); color: var(--text); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--orange); }
-.btn-coffee { background: var(--amber); color: #000; }
-.btn-coffee:hover { background: #ffc233; }
 .btn-big { padding: 18px 34px; font-size: 1.02rem; }
 
 /* hero */
