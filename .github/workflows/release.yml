@@ -1,0 +1,25 @@
+name: Publish APK release
+
+# One-off: creates a GitHub Release from the APK that is committed in docs/downloads/ when a tag "v*" is pushed.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release with the APK attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(sha256sum docs/downloads/nanotune.apk | cut -d' ' -f1)
+          gh release create "${GITHUB_REF_NAME}" "docs/downloads/nanotune.apk#nanotune.apk" \
+            --title "Nanotune 0.5.10 (prueba)" \
+            --notes "Version de prueba de Nanotune para Android 7.0 o superior. SHA-256: ${sha}. Guia de instalacion: https://nanotunemusic.github.io/nanotune/guia-instalacion.html" \
+            --latest
