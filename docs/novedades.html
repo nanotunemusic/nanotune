@@ -42,11 +42,25 @@
   <main id="main" class="wrap prose">
     <p class="crumbs"><a href="index.html">Inicio</a> › Novedades y cambios</p>
     <h1>Novedades y cambios</h1>
-    <p class="meta">Actualizado el 9 de diciembre de 2026</p>
+    <p class="meta">Actualizado el 25 de diciembre de 2026</p>
     <p>Aquí se anotan los cambios de cada versión de Nanotune, incluidos los problemas que todavía conocemos. Nanotune es una versión de prueba y se mejora de forma continua.</p>
 
-    <h2>Versión 0.5.10 (prueba) — 29 de noviembre de 2026</h2>
+    <h2>Versión 0.5.10 (prueba) — compilación del 25 de diciembre de 2026</h2>
     <p>Es la versión disponible para descargar ahora mismo.</p>
+    <h3>Reproducción más robusta</h3>
+    <ul class="changes">
+      <li>Antes de reproducir una canción, la app comprueba que YouTube acepta su audio. Si lo rechaza, genera una identidad de verificación nueva y lo vuelve a intentar.</li>
+      <li>Si una dirección de audio falla o se corta la conexión, la app pide una nueva y reintenta hasta cinco veces antes de dar error.</li>
+      <li>Una canción ya no falla por no encontrar el mismo formato de audio que la última vez: elige el mejor disponible.</li>
+      <li>Cuando una canción no se puede reproducir (restricción de edad, de país, contenido privado o de pago), la app muestra el motivo real y pasa a la siguiente. Se puede desactivar en <em>Ajustes → Reproductor</em>.</li>
+    </ul>
+    <h3>Biblioteca</h3>
+    <ul class="changes">
+      <li>Nueva lista <strong>Canciones que me gustan</strong>, la primera de la pestaña <em>Listas</em>. Reúne las canciones que marcas con el corazón en Nanotune, se llena sola y no depende de tu cuenta de YouTube Music.</li>
+    </ul>
+
+    <h2>Versión 0.5.10 (prueba) — compilación del 29 de noviembre de 2026</h2>
+    <p>Compilación anterior.</p>
     <h3>Reproducción</h3>
     <ul class="changes">
       <li>La música ya no se corta a los 30 segundos. La obtención del audio usa ahora la biblioteca NewPipe Extractor, que genera el token de verificación que YouTube exige.</li>
@@ -72,6 +86,7 @@
       <li>La reproducción depende de servicios de YouTube que cambian sin previo aviso. Una canción puede fallar hasta que se publique una actualización.</li>
       <li>Algunas canciones con restricciones de región o de edad pueden no sonar.</li>
       <li>Las listas muy grandes, como «Música que me gusta», pueden tardar en cargarse.</li>
+      <li>Las canciones con restricción de edad, de país, privadas o de pago no se pueden reproducir sin una cuenta que cumpla la condición; la app salta a la siguiente.</li>
       <li>Las canciones que marcaste con «Me gusta» antes de la corrección del corazón no quedaron guardadas y hay que volver a marcarlas.</li>
       <li>Es una compilación de prueba, firmada con una clave de depuración. Su identificador interno es <code>com.nanotune.app.debug</code>.</li>
       <li>Algunas funciones heredadas de InnerTune, como las descargas o la letra de las canciones, no se han revisado todavía en esta versión.</li>
